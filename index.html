@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)">
+    <title>AhorroApp - Tu Gestor de Ahorro Integral</title>
+
+    <!-- SF Pro Display Font Fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Chart.js CDN - Lightweight charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- =============================================
+         iOS 26 STATUS BAR SPACER
+         ============================================= -->
+    <div class="status-bar-spacer"></div>
+
+    <!-- =============================================
+         HEADER - iOS 26 Large Title Navigation
+         ============================================= -->
+    <header class="app-header" id="appHeader">
+        <div class="header-content">
+            <div class="header-top">
+                <span class="header-date" id="headerDate"></span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span class="toggle-icon light-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </span>
+                    <span class="toggle-icon dark-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <h1 class="header-title">Ahorro</h1>
+        </div>
+    </header>
+
+    <!-- =============================================
+         MAIN CONTENT - Scrollable Container
+         ============================================= -->
+    <main class="app-main" id="appMain">
+
+        <!-- =========================================
+             BALANCE CARD - Hero Section
+             ========================================= -->
+        <section class="balance-card glass-card" id="balanceCard">
+            <div class="balance-header">
+                <span class="balance-label">Balance Total</span>
+                <button class="balance-visibility" id="balanceVisibility" aria-label="Mostrar/ocultar balance">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="eyeIcon">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="balance-amount" id="balanceAmount">$0.00</div>
+            <div class="balance-summary">
+                <div class="summary-item income">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="7 17 12 12 17 17"/>
+                        <line x1="12" y1="12" x2="12" y2="22"/>
+                    </svg>
+                    <div>
+                        <span class="summary-label">Ingresos</span>
+                        <span class="summary-value" id="totalIncome">$0.00</span>
+                    </div>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-item expense">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="17 7 12 12 7 7"/>
+                        <line x1="12" y1="12" x2="12" y2="2"/>
+                    </svg>
+                    <div>
+                        <span class="summary-label">Gastos</span>
+                        <span class="summary-value" id="totalExpense">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             QUICK ACTIONS - iOS Grid
+             ========================================= -->
+        <section class="quick-actions">
+            <button class="action-btn neo-btn" data-action="income" id="btnAddIncome">
+                <div class="action-icon income-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </div>
+                <span>Ingreso</span>
+            </button>
+            <button class="action-btn neo-btn" data-action="expense" id="btnAddExpense">
+                <div class="action-icon expense-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </div>
+                <span>Gasto</span>
+            </button>
+            <button class="action-btn neo-btn" data-action="goal" id="btnAddGoal">
+                <div class="action-icon goal-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <span>Meta</span>
+            </button>
+            <button class="action-btn neo-btn" data-action="simulator" id="btnSimulator">
+                <div class="action-icon simulator-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <span>Simulador</span>
+            </button>
+        </section>
+
+        <!-- =========================================
+             SAVINGS GOALS SECTION
+             ========================================= -->
+        <section class="section-container" id="goalsSection">
+            <div class="section-header">
+                <h2 class="section-title">Metas de Ahorro</h2>
+                <button class="section-action" id="btnViewAllGoals">Ver todas</button>
+            </div>
+            <div class="goals-list" id="goalsList">
+                <!-- Goals rendered dynamically -->
+                <div class="empty-state" id="emptyGoals">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <p>No tienes metas de ahorro</p>
+                    <span>Toca "Meta" para crear una</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             CHART SECTION - Cash Flow Visualization
+             ========================================= -->
+        <section class="section-container" id="chartSection">
+            <div class="section-header">
+                <h2 class="section-title">Flujo de Caja</h2>
+                <div class="chart-period-selector">
+                    <button class="period-btn active" data-period="week">Semana</button>
+                    <button class="period-btn" data-period="month">Mes</button>
+                    <button class="period-btn" data-period="year">Anual</button>
+                </div>
+            </div>
+            <div class="chart-container glass-card">
+                <canvas id="cashFlowChart" width="400" height="220"></canvas>
+            </div>
+        </section>
+
+        <!-- =========================================
+             RECENT TRANSACTIONS
+             ========================================= -->
+        <section class="section-container" id="transactionsSection">
+            <div class="section-header">
+                <h2 class="section-title">Transacciones</h2>
+                <button class="section-action" id="btnViewAllTransactions">Ver todas</button>
+            </div>
+            <div class="transactions-list" id="transactionsList">
+                <!-- Transactions rendered dynamically -->
+                <div class="empty-state" id="emptyTransactions">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <p>Sin transacciones</p>
+                    <span>Agrega un ingreso o gasto para comenzar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             COMPOUND INTEREST SIMULATOR
+             ========================================= -->
+        <section class="section-container simulator-section" id="simulatorSection">
+            <div class="section-header">
+                <h2 class="section-title">Simulador de Interés Compuesto</h2>
+            </div>
+            <div class="simulator-card glass-card">
+                <div class="sim-input-group">
+                    <label class="sim-label" for="simInitial">Capital Inicial</label>
+                    <div class="sim-input-wrapper">
+                        <span class="sim-currency">$</span>
+                        <input type="number" id="simInitial" class="sim-input" placeholder="10,000" min="0" step="100" value="10000">
+                    </div>
+                </div>
+                <div class="sim-input-group">
+                    <label class="sim-label" for="simMonthly">Aporte Mensual</label>
+                    <div class="sim-input-wrapper">
+                        <span class="sim-currency">$</span>
+                        <input type="number" id="simMonthly" class="sim-input" placeholder="1,000" min="0" step="50" value="1000">
+                    </div>
+                </div>
+                <div class="sim-input-group">
+                    <label class="sim-label" for="simRate">Tasa Anual (%)</label>
+                    <div class="sim-input-wrapper">
+                        <span class="sim-currency">%</span>
+                        <input type="number" id="simRate" class="sim-input" placeholder="8" min="0" max="100" step="0.1" value="8">
+                    </div>
+                </div>
+                <div class="sim-input-group">
+                    <label class="sim-label" for="simYears">Plazo (Años)</label>
+                    <div class="sim-slider-wrapper">
+                        <input type="range" id="simYears" class="sim-slider" min="1" max="40" value="10">
+                        <span class="sim-slider-value" id="simYearsValue">10 años</span>
+                    </div>
+                </div>
+                <button class="sim-calculate-btn neo-btn" id="btnSimCalculate">
+                    <span>Calcular Proyección</span>
+                </button>
+                <div class="sim-results" id="simResults" style="display:none;">
+                    <div class="sim-result-card">
+                        <span class="sim-result-label">Capital Total</span>
+                        <span class="sim-result-value highlight" id="simTotalCapital">$0</span>
+                    </div>
+                    <div class="sim-result-card">
+                        <span class="sim-result-label">Total Invertido</span>
+                        <span class="sim-result-value" id="simTotalInvested">$0</span>
+                    </div>
+                    <div class="sim-result-card">
+                        <span class="sim-result-label">Intereses Ganados</span>
+                        <span class="sim-result-value interest" id="simTotalInterest">$0</span>
+                    </div>
+                    <div class="sim-chart-container">
+                        <canvas id="simChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Safe Area Spacer -->
+        <div class="bottom-spacer"></div>
+    </main>
+
+    <!-- =============================================
+         MODAL - Add Transaction / Goal
+         ============================================= -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container glass-card" id="modalContainer">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Nuevo Ingreso</h3>
+                <button class="modal-close" id="modalClose" aria-label="Cerrar">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.1"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Transaction Form -->
+            <form class="modal-form" id="transactionForm" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label" for="txAmount">Monto</label>
+                    <div class="form-input-wrapper">
+                        <span class="form-currency">$</span>
+                        <input type="number" id="txAmount" class="form-input" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="txDescription">Descripción</label>
+                    <input type="text" id="txDescription" class="form-input" placeholder="Ej: Salario mensual" required maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Categoría</label>
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Categories rendered dynamically -->
+                    </div>
+                </div>
+                <input type="hidden" id="txType" value="income">
+                <input type="hidden" id="txCategory" value="">
+                <button type="submit" class="form-submit neo-btn" id="txSubmit">Agregar Ingreso</button>
+            </form>
+
+            <!-- Goal Form -->
+            <form class="modal-form" id="goalForm" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label" for="goalName">Nombre de la Meta</label>
+                    <input type="text" id="goalName" class="form-input" placeholder="Ej: Vacaciones en la playa" required maxlength="40">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="goalTarget">Monto Objetivo</label>
+                    <div class="form-input-wrapper">
+                        <span class="form-currency">$</span>
+                        <input type="number" id="goalTarget" class="form-input" placeholder="50,000" min="1" step="100" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="goalCurrent">Monto Actual Ahorrado</label>
+                    <div class="form-input-wrapper">
+                        <span class="form-currency">$</span>
+                        <input type="number" id="goalCurrent" class="form-input" placeholder="0" min="0" step="100" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="goalIcon">Ícono</label>
+                    <div class="goal-icon-grid" id="goalIconGrid">
+                        <button type="button" class="goal-icon-btn active" data-icon="vacation">&#9992;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="car">&#128663;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="home">&#127968;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="education">&#127891;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="health">&#128153;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="gift">&#127873;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="tech">&#128187;</button>
+                        <button type="button" class="goal-icon-btn" data-icon="emergency">&#128176;</button>
+                    </div>
+                </div>
+                <input type="hidden" id="goalIcon" value="vacation">
+                <button type="submit" class="form-submit neo-btn goal-submit">Crear Meta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =============================================
+         TOAST NOTIFICATIONS
+         ============================================= -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- =============================================
+         TAB BAR - iOS Bottom Navigation
+         ============================================= -->
+    <nav class="tab-bar glass-nav" id="tabBar">
+        <button class="tab-item active" data-tab="home" aria-label="Inicio">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Inicio</span>
+        </button>
+        <button class="tab-item" data-tab="charts" aria-label="Gráficos">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span>Gráficos</span>
+        </button>
+        <button class="tab-item" data-tab="goals" aria-label="Metas">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>Metas</span>
+        </button>
+        <button class="tab-item" data-tab="simulator" aria-label="Simulador">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>Simulador</span>
+        </button>
+    </nav>
+
+    <!-- App JavaScript - Loaded asynchronously -->
+    <script src="app.js" defer></script>
+</body>
+</html>
